@@ -1,0 +1,16 @@
+@startuml
+skinparam shadowing false
+|Account-opening requester [BR-01]|
+start
+:ST-01 Send opening instruction;
+|Account servicer [BR-02]|
+:ST-02 Validate instruction;
+if (D-01 Instruction valid?) then (valid)
+  :ST-03 Open account;
+  :ST-04 Send account details confirmation;
+  stop
+else (invalid)
+  :ST-05 Route to manual review;
+  stop
+endif
+@enduml

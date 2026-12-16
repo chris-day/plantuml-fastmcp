@@ -223,3 +223,14 @@ __marimo__/
 .streamlit/secrets.toml
 #Codex
 helper.txt
+
+# Local PlantUML runtime files
+/local/
+config.toml
+*.key
+*.pem
+*.p12
+*.pfx
+*.png
+*.svg
+*.log

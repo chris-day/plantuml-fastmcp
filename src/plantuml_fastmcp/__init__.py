@@ -1,0 +1,1 @@
+"""Guarded PlantUML MCP service."""

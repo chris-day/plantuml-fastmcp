@@ -1,0 +1,16 @@
+[server]
+service_name = "plantuml-fastmcp-fixture"
+host = "127.0.0.1"
+port = 8445
+mcp_path = "/mcp"
+startup_heartbeat_seconds = "never"
+fixture_mode = true
+
+[renderer]
+base_url = "http://127.0.0.1:8085"
+timeout_seconds = 15
+max_concurrent = 2
+max_source_bytes = 65536
+max_request_target_bytes = 8192
+max_image_bytes = 4194304
+max_pixels = 16000000

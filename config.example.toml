@@ -1,0 +1,20 @@
+[server]
+service_name = "plantuml-fastmcp"
+host = "192.168.1.160"
+public_host = "starlord.perdl.com"
+port = 8445
+mcp_path = "/mcp"
+startup_heartbeat_seconds = 30
+
+[server.tls]
+certfile = "/var/abinitio/abinitio-app-hub/config/ssl/nginx-bundle.crt"
+keyfile = "/var/abinitio/abinitio-app-hub/config/ssl/perdl-nopassphrase.key"
+
+[renderer]
+base_url = "http://127.0.0.1:8085"
+timeout_seconds = 15
+max_concurrent = 2
+max_source_bytes = 65536
+max_request_target_bytes = 8192
+max_image_bytes = 4194304
+max_pixels = 16000000

@@ -1,0 +1,8 @@
+@startuml
+skinparam shadowing false
+hide footbox
+participant "Requesting institution\n[REQ]" as REQ
+participant "Servicing institution\n[SVC]" as SVC
+REQ -> SVC : TX-01  Account opening instruction\nacmt.001.001.06
+SVC -> REQ : TX-02  Account details confirmation\nacmt.002.001.06
+@enduml

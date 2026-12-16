@@ -1,0 +1,9 @@
+@startuml
+left to right direction
+skinparam shadowing false
+actor "Account-opening requester\n[BR-01]" as BR_01
+actor "Account servicer\n[BR-02]" as BR_02
+usecase "Account opening\n[BP-01]" as BP_01
+BR_01 -- BP_01 : initiates
+BP_01 -- BR_02 : services
+@enduml

@@ -1,0 +1,17 @@
+[project]
+site_name = "plantuml-fastmcp"
+site_url = "https://plantuml-fastmcp.perdl.com"
+docs_dir = "docs"
+site_dir = "site"
+nav = [
+  { "Home" = "index.md" },
+  { "Installation" = "installation.md" },
+  { "Configuration" = "configuration.md" },
+  { "Tools" = "tools.md" },
+  { "MDR walkthrough" = "mdr.md" },
+  { "Renderer security" = "security.md" },
+  { "Proxy integration" = "proxy.md" },
+  { "Operations" = "operations.md" },
+  { "Troubleshooting" = "troubleshooting.md" },
+  { "Rollback" = "rollback.md" },
+]

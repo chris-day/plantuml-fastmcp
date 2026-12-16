@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plantuml-fastmcp"
+version = "0.1.0"
+description = "Guarded local PlantUML MCP renderer"
+readme = "README.md"
+requires-python = "==3.14.4"
+dependencies = ["fastmcp>=4.2.8,<5", "uvicorn[standard]>=0.56,<1", "httpx>=0.29,<1", "defusedxml>=0.7.1,<1", "Pillow>=12,<13"]
+
+[project.optional-dependencies]
+test = ["pytest>=9,<10", "pytest-asyncio>=1,<2"]
+docs = ["zensical>=0.1.6,<1"]
+
+[project.scripts]
+plantuml-fastmcp = "plantuml_fastmcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["picoweb: requires the local Java PicoWeb renderer"]
+asyncio_default_fixture_loop_scope = "function"

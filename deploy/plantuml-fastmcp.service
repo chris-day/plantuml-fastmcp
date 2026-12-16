@@ -1,0 +1,23 @@
+[Unit]
+Description=PlantUML FastMCP HTTPS service
+Requires=plantuml-picoweb.service
+After=plantuml-picoweb.service network-online.target
+
+[Service]
+Type=simple
+User=plantuml-mcp
+Group=plantuml-mcp
+WorkingDirectory=/opt/plantuml-fastmcp
+ExecStart=/opt/plantuml-fastmcp/scripts/run-server.ksh --config /etc/plantuml-fastmcp/config.toml
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+MemoryMax=512M
+TasksMax=64
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

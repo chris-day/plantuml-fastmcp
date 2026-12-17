@@ -1,0 +1,8 @@
+{
+  "distribution": "MIT",
+  "version": "1.2026.10",
+  "build_commit": "a00edda",
+  "artifact": "plantuml-mit-1.2026.10.jar",
+  "sha256": "30a66b81a16127fd3ec560992f31964fe9ae3f1233c614ef4558a4558a21489e",
+  "provenance": "https://github.com/plantuml/plantuml/releases/tag/v1.2026.10"
+}

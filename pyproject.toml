@@ -11,7 +11,8 @@ requires-python = "==3.14.4"
 dependencies = ["fastmcp>=4.2.8,<5", "uvicorn[standard]>=0.56,<1", "httpx>=0.29,<1", "defusedxml>=0.7.1,<1", "Pillow>=12,<13"]
 
 [project.optional-dependencies]
-test = ["pytest>=9,<10", "pytest-asyncio>=1,<2"]
+test = ["pytest>=9,<10", "pytest-asyncio>=1,<2", "jsonschema>=4.26,<5"]
+metadata = ["jsonschema>=4.26,<5"]
 docs = ["zensical>=0.1.6,<1"]
 
 [project.scripts]
@@ -22,5 +23,5 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["picoweb: requires the local Java PicoWeb renderer"]
+markers = ["picoweb: requires the local Java PicoWeb renderer", "live: requires trusted HTTPS MCP endpoints"]
 asyncio_default_fixture_loop_scope = "function"

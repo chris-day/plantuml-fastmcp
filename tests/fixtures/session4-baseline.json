@@ -1,0 +1,59 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "idempotent_hint": true,
+        "read_only_hint": true
+      },
+      "description": "Validate one complete PlantUML diagram using the guarded PNG renderer.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "type": "object"
+      },
+      "name": "validate"
+    },
+    {
+      "annotations": {
+        "idempotent_hint": true,
+        "read_only_hint": true
+      },
+      "description": "Render one complete PlantUML diagram as PNG, SVG or both; image bytes are returned as MCP image blocks.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "default": "png",
+            "enum": [
+              "png",
+              "svg",
+              "both"
+            ],
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "type": "object"
+      },
+      "name": "render"
+    }
+  ],
+  "valid_result": {
+    "diagnostics": [],
+    "renderer_version": "1.2026.10",
+    "source_sha256": "0c4cb4cecbecdf26ef8d82eeff8e6ab37a1b95e32de0cbbe6c083a7d2d4e5558",
+    "valid": true
+  }
+}

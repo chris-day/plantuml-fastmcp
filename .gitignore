@@ -227,6 +227,7 @@ helper.txt
 # Local PlantUML runtime files
 /local/
 config.toml
+/plantuml-config.toml
 *.key
 *.pem
 *.p12

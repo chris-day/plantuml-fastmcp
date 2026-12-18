@@ -12,6 +12,7 @@ import time
 
 import uvicorn
 
+from . import service
 from .config import load
 from .policy import DiagramError
 from .renderer import Renderer
@@ -47,13 +48,15 @@ class StartupProgress:
 
     def report(self, phase: str):
         self.phase = phase
+        service.notify(phase)
         print(f"[startup +{time.monotonic()-self.started:.1f}s] {phase}", file=sys.stderr, flush=True)
 
     def _heartbeat(self):
         if self.heartbeat_seconds is None:
             return
         while not self.stopped.wait(self.heartbeat_seconds):
-            self.report(f"Still working: {self.phase}")
+            print(f"[startup +{time.monotonic()-self.started:.1f}s] Still working: {self.phase}",
+                  file=sys.stderr, flush=True)
 
 
 async def check(renderer: Renderer, retry_seconds: float = 0) -> None:
@@ -104,7 +107,16 @@ def main() -> None:
         app = mcp.http_app(path=settings.server.mcp_path, allowed_hosts=allowed_hosts, allowed_origins=allowed_origins, max_request_body_size=settings.renderer.max_source_bytes + 2048)
 
         # FastMCP owns the ASGI lifespan and closes the shared client after drain.
-        uvicorn.run(app, host=settings.server.host, port=settings.server.port, ssl_certfile=settings.server.certfile, ssl_keyfile=settings.server.keyfile, log_config=uvicorn_log_config(settings.server.service_name))
+        async def renderer_status():
+            await renderer.render(GOOD, ("png",))
+            return "Serving MCP, renderer ready"
+
+        service.run(
+            app, status="Serving MCP, renderer ready", probe=renderer_status,
+            host=settings.server.host, port=settings.server.port,
+            ssl_certfile=settings.server.certfile, ssl_keyfile=settings.server.keyfile,
+            log_config=uvicorn_log_config(settings.server.service_name),
+        )
     except KeyboardInterrupt:
         raise SystemExit(130) from None
     except Exception as exc:

@@ -1,0 +1,75 @@
+"""Optional systemd notifications for a foreground Uvicorn server."""
+import asyncio
+import logging
+import os
+import socket
+import time
+
+import uvicorn
+
+
+def enabled() -> bool:
+    return bool(os.environ.get("NOTIFY_SOCKET"))
+
+
+def notify(message: str, *, state: str = "") -> None:
+    """Send one datagram, keeping arbitrary phase text inside STATUS."""
+    address = os.environ.get("NOTIFY_SOCKET")
+    if not address:
+        return
+    if address.startswith("@"):
+        address = "\0" + address[1:]
+    text = " ".join(message.replace("\0", " ").splitlines())[:1024]
+    payload = f"STATUS={text}"
+    if state:
+        payload += f"\n{state}=1"
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as sock:
+            sock.settimeout(1)
+            sock.sendto(payload.encode("utf-8", errors="replace"), address)
+    except OSError as exc:
+        # A missing manager must not interrupt graceful shutdown.
+        logging.getLogger("uvicorn.error").warning("Notification failed: %s", exc)
+
+
+class ServiceServer(uvicorn.Server):
+    def __init__(self, config, status, probe=None):
+        super().__init__(config)
+        self.status = status
+        self.probe = probe
+
+    async def monitor(self):
+        while True:
+            await asyncio.sleep(60)
+            try:
+                async with asyncio.timeout(20):
+                    status = await self.probe()
+            except Exception as exc:
+                status = f"Health check failed ({type(exc).__name__})"
+            if status != self.status:
+                logging.getLogger("uvicorn.error").info("%s", status)
+                self.status = status
+            notify(f"{status} (checked {time.strftime('%H:%M:%S UTC', time.gmtime())})")
+
+    async def main_loop(self):
+        # Uvicorn enters this loop only after lifespan startup and bind.
+        notify(self.status, state="READY")
+        try:
+            async with asyncio.TaskGroup() as tasks:
+                monitor = tasks.create_task(self.monitor()) if self.probe else None
+                try:
+                    await super().main_loop()
+                finally:
+                    if monitor:
+                        monitor.cancel()
+        finally:
+            notify("Draining requests", state="STOPPING")
+
+
+def run(app, *, status, probe=None, **kwargs):
+    if not enabled():
+        return uvicorn.run(app, **kwargs)
+    server = ServiceServer(uvicorn.Config(app, lifespan="on", **kwargs), status, probe)
+    server.run()
+    if not server.started:
+        raise RuntimeError("MCP listener failed to start")

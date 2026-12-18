@@ -19,3 +19,13 @@ java -Xmx512m -Djava.awt.headless=true -DPLANTUML_SECURITY_PROFILE=SANDBOX \
 In another terminal, run `scripts/run-server.ksh --config fixture.toml --check`, then `scripts/run-server.ksh --config fixture.toml` and `.venv/bin/python scripts/smoke.py --url http://127.0.0.1:8445/mcp --fixture`. The fixture binds only to loopback. Production requires a certificate and private key in `config.toml`.
 
 Run `scripts/test.ksh -q`, `RUN_PICOWEB=1 scripts/test.ksh -q -m picoweb`, and `scripts/docs.ksh build --clean --strict`. Documentation and operator guidance are under [docs](docs/index.md). The optional proxy integration is described in [PROXY-INTEGRATION.md](PROXY-INTEGRATION.md).
+
+## Optional systemd integration
+
+Use `Type=notify` and `NotifyAccess=main` with the foreground server command.
+Allow enough `TimeoutStartSec` for a cold start. Startup phases appear in
+`systemctl --user status mcp-plantuml.service`. Readiness follows ASGI startup
+and listener binding. Shutdown reports draining before Uvicorn closes
+connections. A bounded check refreshes dependency status every minute. Changes are logged without restarting the process.
+Use `journalctl --user -u mcp-plantuml.service -f` for logs.
+Without `NOTIFY_SOCKET` the normal standalone launch path is unchanged.
